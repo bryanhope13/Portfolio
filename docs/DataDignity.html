@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261113" />
+    <link rel="stylesheet" href="styles.css?v=20261208" />
 </head>
 
 <body>
@@ -288,8 +288,8 @@
                     <li>Visualize</li>
                 </ul>
                 <div class="mood-row">
-                    <section class="mood-panel" aria-label="Color palette">
-                        <h3>Palette</h3>
+                    <section class="mood-panel" aria-label="Early color palette">
+                        <h3>Early palette</h3>
                         <ul class="mood-palette">
                         <li><span class="mood-chip" style="background:#397cb0"></span><b>Primary blue</b><code>#397CB0</code></li>
                         <li><span class="mood-chip" style="background:#283857"></span><b>Navy</b><code>#283857</code></li>
@@ -327,6 +327,54 @@
             </div>
             <figcaption>Mood — privacy that looks like a tool you would actually open. <a href="dignity-mood.png" target="_blank" rel="noopener">See the original board ↗</a></figcaption>
         </figure>
+
+        <article class="prose">
+            <h3>From mood board to color system</h3>
+            <p>The mood board palette was a starting point, not the system. When I wrote the color rationale, I changed three roles. Sand became Vanilla, a warmer highlight for rewards. Rose became Burnt Sienna, so alerts read as urgent without the harshness of pure red. Navy became Gunmetal, a softer near-black for text. Each color got one job, and color never carries meaning alone: a warning pairs orange with an exclamation icon, and success pairs green with a checkmark.</p>
+        </article>
+
+        <figure class="figure moodboard">
+            <div class="mood">
+                <section class="mood-panel" aria-label="Final color system">
+                    <h3>Final color system</h3>
+                    <ul class="mood-palette">
+                        <li><span class="mood-chip" style="background:#3a7ca5"></span><b>Cerulean</b><code>#3A7CA5</code><span>Primary actions, links, headers</span></li>
+                        <li><span class="mood-chip" style="background:#f5e5a3"></span><b>Vanilla</b><code>#F5E5A3</code><span>Highlights and rewards</span></li>
+                        <li><span class="mood-chip" style="background:#c9cdd1"></span><b>French Gray</b><code>#C9CDD1</code><span>Inactive buttons, muted icons</span></li>
+                        <li><span class="mood-chip" style="background:#1f2933"></span><b>Gunmetal</b><code>#1F2933</code><span>Main text and headers</span></li>
+                        <li><span class="mood-chip" style="background:#7aa874"></span><b>Asparagus</b><code>#7AA874</code><span>Success and completion</span></li>
+                        <li><span class="mood-chip" style="background:#e96d56"></span><b>Burnt Sienna</b><code>#E96D56</code><span>Errors, warnings, alerts</span></li>
+                        <li><span class="mood-chip" style="background:#a698cf"></span><b>Wisteria</b><code>#A698CF</code><span>Achievements, accents</span></li>
+                        <li><span class="mood-chip" style="background:#f6f7f8"></span><b>Seasalt</b><code>#F6F7F8</code><span>Light background</span></li>
+                        <li><span class="mood-chip" style="background:#4b5563"></span><b>Charcoal</b><code>#4B5563</code><span>Disabled text</span></li>
+                    </ul>
+                </section>
+            </div>
+            <figcaption>Primary, secondary, and neutral colors from the Data Dignity color rationale, each with one job.</figcaption>
+        </figure>
+
+        <article class="prose">
+            <p>While writing this case study, I checked the text pairings from that rationale against WCAG contrast guidelines (AA asks for 4.5:1 for normal text). Four of the eight did not pass. White text worked on Cerulean, but not on the accent colors. Switching those to Gunmetal text fixes every one of them, so that is the change I would make before testing with Jordan.</p>
+        </article>
+
+        <div class="scorecard">
+            <table>
+                <caption>Text pairings from the color rationale, checked against WCAG AA (4.5:1)</caption>
+                <thead>
+                    <tr><th scope="col">Pairing</th><th scope="col">Contrast</th><th scope="col">Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Gunmetal on Seasalt (body text)</td><td class="score">13.8 : 1</td><td>Passes</td></tr>
+                    <tr><td>Gunmetal on Vanilla (highlights)</td><td class="score">11.7 : 1</td><td>Passes</td></tr>
+                    <tr><td>Charcoal on French Gray (disabled)</td><td class="score">4.7 : 1</td><td>Passes</td></tr>
+                    <tr><td>White on Cerulean (main buttons)</td><td class="score">4.6 : 1</td><td>Passes, just barely</td></tr>
+                    <tr><td>White on Burnt Sienna (alerts)</td><td class="score">3.1 : 1</td><td>Fails. Gunmetal text: 4.8 : 1</td></tr>
+                    <tr><td>White on Asparagus (success)</td><td class="score">2.7 : 1</td><td>Fails. Gunmetal text: 5.4 : 1</td></tr>
+                    <tr><td>White on Wisteria (secondary)</td><td class="score">2.6 : 1</td><td>Fails. Gunmetal text: 5.6 : 1</td></tr>
+                    <tr><td>White on Vanilla (secondary)</td><td class="score">1.3 : 1</td><td>Fails. Gunmetal text: 11.7 : 1</td></tr>
+                </tbody>
+            </table>
+        </div>
 
         <ol class="process wrap">
             <li>

@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261113" />
+    <link rel="stylesheet" href="styles.css?v=20261208" />
 </head>
 
 <body>
@@ -119,7 +119,7 @@
                 <li>
                     <span class="process-stage">02 · Hi-fi, after testing</span>
                     <div class="process-media process-media--device"><img src="caregiver-hub-home.png?v=20261111" alt="Mom’s CareHub home with today’s overview, assigned tasks, and an unassigned dinner." loading="lazy" /></div>
-                    <p>Paper testers asked who was already booked, so the hi-fi shows who’s free before you assign.</p>
+                    <p>Our paper tester asked who was already booked, so the hi-fi shows who’s free before you assign.</p>
                 </li>
             </ol>
         </section>
@@ -179,7 +179,7 @@
                 <b>02</b>
                 <div>
                     <strong>Assignment needs a workload, not a name list.</strong>
-                    <p>Paper testers refused to pile dinner on Sarah when she already had the 2:30 appointment. Busy and available had to be visible.</p>
+                    <p>Our paper tester would not pile dinner on Sarah once they saw she already had something at the same time. Busy and available had to be visible.</p>
                 </div>
             </li>
             <li>
@@ -221,7 +221,7 @@
 
         <article class="prose">
             <h3>Assign without guessing</h3>
-            <p>Prepare dinner (low-sodium). Three people. John is available. Sarah is available. Michael is busy with two tasks today. Testers on paper asked for exactly that signal. The note field is optional. The notify line is not a surprise — the selected person hears about it. Cancel stays a text link. Assign Task is the only filled button.</p>
+            <p>Prepare dinner (low-sodium). Three people. John is available. Sarah is available. Michael is busy with two tasks today. Our paper tester asked for exactly that signal. The note field is optional. The notify line is not a surprise — the selected person hears about it. Cancel stays a text link. Assign Task is the only filled button.</p>
 
             <h3>The team is a place, not a settings footnote</h3>
             <p>Four members, three active tasks, a message-the-team action, and manage access. John’s card says primary caregiver and you. Sarah’s says coordinator and sister. Phone and email are on the card because a tester asked for them. Invite is a real control, not a dead end.</p>
@@ -287,7 +287,7 @@
                     <b>02</b>
                     <div>
                         <strong>Unassigned is a first-class state.</strong>
-                        <p>“Assign this task” is louder than a blank checkbox. Paper testers could not tell if a check completed the work or opened delegate. We split those actions.</p>
+                        <p>“Assign this task” is louder than a blank checkbox. On paper, the tester could not tell if a check completed the work or opened delegate, and two of three usability testers asked the same thing. We split those actions.</p>
                     </div>
                 </li>
                 <li>
@@ -304,7 +304,13 @@
             <h2>How we got there</h2>
             <p>We started with a problem space, not a palette. Interviews first. Then an IA around five areas: home, tasks, health log, communication, privacy. The first user flow was stubbornly small — pick up a medication, assign it, mark it done — because if that path was muddy, a vitals graph would not save us.</p>
             <p>Paper made the fights cheap. One tester wanted the care recipient on every task. Another asked whether the checkbox was complete or delegate, and whether Sarah was already booked. We took that into the hi-fi assign list. The dynamic file is still a class prototype: clickable enough to test, not a shipped product.</p>
+            <p>We tested each paper flow with one person, who tapped through hand-drawn screens while thinking aloud. I ran the second session, on the assign flow. That is where the tester picked Sarah, then stopped: she already had something at the same time. Nothing in our wireframe could have told them that.</p>
         </article>
+
+        <figure class="figure tall">
+            <img src="caregiver-hub-paper.jpg" alt="Hand-drawn paper prototype on one sheet: a CareHub home with a heart and tap to view today’s care board, a weekly task board, a pick up medication task with an assigned-to field, and a task completed confirmation." loading="lazy" />
+            <figcaption>Paper prototype, flow 1: home → care board → task → done. Tested before anything went into Figma.</figcaption>
+        </figure>
 
         <figure class="figure">
             <img src="caregiver-hub-wireframes.png" alt="Four grayscale wireframes: Mom’s CareHub home, an assign-to dropdown, Sarah selected, and a task assigned confirmation." loading="lazy" />
@@ -325,7 +331,7 @@
             <li>
                 <span>Paper</span>
                 <strong>Assign, then done</strong>
-                <p>Two flows. The cousin who caregivers told us Sarah was already busy.</p>
+                <p>Two flows on paper. One tester picked Sarah, then noticed she was already busy.</p>
             </li>
             <li>
                 <span>Test</span>
@@ -337,7 +343,30 @@
         <article class="prose" id="outcome">
             <h2>What we made</h2>
             <p>A hi-fi mobile prototype of a family care board: today, a task list, delegate with availability, a team directory, role-based access, circle chat, a health log, vitals with a call path, expenses, and settings. There is no live app. The Figma file is the artifact — and the interviews and the three usability sessions are why the file looks like this and not like another calendar.</p>
-            <p>The test was honest. Daily tasks: 1.5 of 3 clean. Assign: 2 of 3. Encouragement, care team, and expenses: 3 of 3. People still tripped on whether Care Hub and Care Board were the same place. The checkbox still read as complete to some. One appointment detail link was simply broken. We would not ship those names without another pass.</p>
+            <p>The test was honest. Three family caregivers, ages 27, 55, and 60, each worked through eight scenario tasks while thinking aloud: two in person and one over Google Meet. We scored every task the same way: 1 point for no issues, half a point for difficulty, 0 for a failure, so each task could earn up to 3.</p>
+        </article>
+
+        <div class="scorecard">
+            <table>
+                <caption>Usability results, three participants per task</caption>
+                <thead>
+                    <tr><th scope="col">Task</th><th scope="col">Score</th><th scope="col">What happened</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Find today’s tasks</td><td class="score">1.5 / 3</td><td>Two people hesitated over whether Care Hub and Care Board were the same place.</td></tr>
+                    <tr><td>Assign a task</td><td class="score">2 / 3</td><td>The checkbox read as “complete,” not “assign.” People wanted to see who already had tasks.</td></tr>
+                    <tr><td>Send encouragement</td><td class="score">3 / 3</td><td>Found in Support. One person needed a prompt and asked for it to be more visible.</td></tr>
+                    <tr><td>Explore sections</td><td class="score">3 / 3</td><td>Purposes were clear. Some text was hard to read, and one person expected a log-medication screen.</td></tr>
+                    <tr><td>Find the care team</td><td class="score">3 / 3</td><td>Found quickly. One person wanted phone numbers on the cards.</td></tr>
+                    <tr><td>Check expenses</td><td class="score">3 / 3</td><td>Everyone went straight to the deductible and the out-of-pocket maximum.</td></tr>
+                    <tr><td>Monitor vitals</td><td class="score">2.5 / 3</td><td>The “Log Vitals” label confused one person, so we renamed it “View Vitals.”</td></tr>
+                    <tr><td>Open task details</td><td class="score">2 / 3</td><td>One broken link, and one request for step-by-step instructions.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <article class="prose">
+            <p>We fixed what we could in the prototype: the vitals label, phone numbers on the care team cards, and the broken link. The naming problem was bigger than one screen. We would not ship Care Hub and Care Board as two names for one place without another round of testing.</p>
         </article>
 
         <figure class="proto-embed proto-embed--canvas wrap">
@@ -378,7 +407,7 @@
 
         <nav class="next-case" aria-label="Next project">
             <a href="IUGymPal.html"><span>Previous</span>← IU GymPal</a>
-            <a href="SoakHome.html"><span>Next</span>Soak →</a>
+            <a href="projects.html"><span>All work</span>Index</a>
         </nav>
     </main>
 
