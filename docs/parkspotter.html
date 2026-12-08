@@ -126,6 +126,7 @@
         <article class="prose" id="research">
             <h2>What we heard</h2>
             <p>Before we drew screens, we interviewed five recent park-goers and ran the same questions as a survey so we could keep collecting. We also sat people in front of the Disney World and Kings Island apps and watched how they used the maps. The pattern was consistent enough to build on.</p>
+            <p>Each session followed the same three-part script. First, background: which parks they had visited in the last five years and what they notice about cleanliness. Second, a walkthrough of the Disney World and Kings Island apps, where we watched how people found things on the map. Third, reporting: how they would flag a problem today, and whether they would actually use a tool for it. Asking the same questions in the same order is what let us compare five people instead of collecting five anecdotes.</p>
         </article>
 
         <ol class="insights wrap-wide">
@@ -239,6 +240,17 @@
         </article>
 
         <article class="prose">
+            <h2>The data model</h2>
+            <p>We drew the ERD before the screens, and we built it from the user stories. As a team we went through every story and listed the nouns: guest, employee, park, area, report, category. Those became six tables. <code>REPORT</code> sits in the middle. A guest fills it out, an employee fulfills it, and it points to one park, one area, and one category.</p>
+            <p>That diagram became my test for the interface. Every field on the report form and every status in the staff queue had to map to a column. If the model couldn’t hold something, it didn’t go on the screen. The model also showed us where things broke. Mid-year we found that guest data and employee actions were tangled in the same tables, and we spent a full sprint separating them before adding rewards and the live map.</p>
+        </article>
+
+        <figure class="figure tall">
+            <img src="parkspotter-erd.png" alt="Entity-relationship diagram: Employee fulfills and Guest fills out Report; Report pertains to a Park, has a Park Area, and is categorized as a Report Category; each Park has many Park Areas." loading="lazy" />
+            <figcaption>Initial ERD (fall 2024, drawn in draw.io). One report row ties both sides of the product together.</figcaption>
+        </figure>
+
+        <article class="prose">
             <h2>Design decisions</h2>
             <ol class="insights">
                 <li>
@@ -276,6 +288,22 @@
             <h2>How the plan changed</h2>
             <p>The first-semester epics were too broad. I originally owned an accessibility overlay (ramps, wheelchair rentals, ride filters) and a live-notification feed for wait times and closures. Both sounded useful. Both fought the actual product: one map that exists to place a report.</p>
             <p>We cut the accessibility map when it started colliding with the report pin. We cut a privacy settings epic when it turned out to be a policy page pretending to be a feature. In their place we shipped a tighter pair: safety as a first-class report field, and a live issue map that stayed 2D and readable — the opposite of the 3D clutter people rejected in testing.</p>
+        </article>
+
+        <ul class="persona-grid cols-2">
+            <li>
+                <span>Fall 2024 · as written</span>
+                <strong>Epic 3: Safety and accessibility</strong>
+                <p>Mark ramps on the map so guests can plan routes. Filter rides by accessibility. Show wheelchair rental locations. Let parents report suspicious behavior and see live crowd meters. Plus Epic 4: live alerts for wait times, closures, and events.</p>
+            </li>
+            <li>
+                <span>Spring 2025 · as shipped</span>
+                <strong>Safety fields + live issue map</strong>
+                <p>Safety is a required report category, so an urgent issue is routed like any other report, just flagged. One 2D map with a single job: drop a pin where the problem is. Crowd meters, ride filters, and notifications were left for a different product.</p>
+            </li>
+        </ul>
+
+        <article class="prose">
             <p>We built in vertical slices: one working feature at a time, database to screen, then peer-tested it. Function first, Bootstrap and a shared visual language after we knew which fields were real. Late sprints were mobile layout, contrast, and “test early, fix fast” after classroom demos.</p>
         </article>
 
@@ -318,7 +346,7 @@
             </div>
             <div>
                 <dt>Epics</dt>
-                <dd>8 shipped, 2 original ones cut</dd>
+                <dd>8 shipped, 3 early ideas cut</dd>
             </div>
             <div>
                 <dt>Users</dt>
@@ -336,6 +364,11 @@
                     loading="lazy"></iframe>
             </div>
             <figcaption>Capstone demo — report flow, rewards, and the staff queue.</figcaption>
+        </figure>
+
+        <figure class="figure tall">
+            <img src="parkspotter-poster.jpg" alt="ParkSpotter capstone fair poster: report issues on an intuitive map, view past reports and their status, and earn rewards. Team 52: Ethan Harms, Bryan Hope, Jacob Howe, Matthew Laibe." loading="lazy" />
+            <figcaption>Capstone fair poster, spring 2025. Poster design by Matthew Laibe; screens from the shipped product.</figcaption>
         </figure>
 
         <article class="prose">
