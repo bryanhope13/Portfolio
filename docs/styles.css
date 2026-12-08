@@ -1546,6 +1546,7 @@ p:last-child {
   display: grid;
   gap: 0.15rem;
   font-size: 0.85rem;
+  align-content: start;
 }
 
 .mood-chip {
