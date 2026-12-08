@@ -102,7 +102,7 @@
                 </div>
                 <div>
                     <dt>Outcome</dt>
-                    <dd>A hi&#8209;fi iOS prototype refined through four usability sessions. I’m extending it outside class in version 5.</dd>
+                    <dd>A hi&#8209;fi iOS prototype refined through four usability sessions. Then a solo version 5, rebuilt as working software and reviewed in three rounds.</dd>
                 </div>
             </dl>
         </section>
@@ -341,8 +341,6 @@
         <article class="prose" id="outcome">
             <h2>What we made</h2>
             <p>A hi-fi mobile prototype: IU sign-in, a home that leads with today, a campus-named workout, form tips, a history with real numbers, a week view, and settings that know there is more than one IU campus. There is no live store listing — the Figma file is what we shipped for class.</p>
-            <h3>What’s next: version 5</h3>
-            <p>I’m still iterating on GymPal outside of class. Version 5 adds dining-hall calorie tracking, RecSports rewards, and progressive overload, so the plan grows with the student.</p>
         </article>
 
         <figure class="proto-embed proto-embed--phone wrap">
@@ -372,10 +370,69 @@
         <article class="prose">
             <h2>What I learned</h2>
             <p>Looking at this with a colder eye: the home list and the bottom navigation still repeat each other, icon weights don’t match, and the motivational panel fights the content for contrast. Those are real notes, and I would fix them before calling this production-ready. The research insight still holds — students need a campus-specific on-ramp, not another generic tracker.</p>
-            <p>Testing was the other lesson. I had highlighted the date on paper and still shipped a chip people did not recognize as a button. Watching four people miss the same control is more persuasive than another critique slide. If I continued the work, I would timed-task the history path first, then quiet the home so today’s workout is the only primary action.</p>
+            <p>Testing was the other lesson. I had highlighted the date on paper and still shipped a chip people did not recognize as a button. Watching four people miss the same control is more persuasive than another critique slide. If I continued the work, I would timed-task the history path first, then quiet the home so today’s workout is the only primary action. Version 5 is where I picked that up.</p>
+        </article>
+
+        <article class="prose" id="version-5">
+            <h2>Version 5: from Figma to working software</h2>
+            <p>After the class ended, I rebuilt GymPal on my own as working software. I made it with Claude, starting from our 4.0 Figma screens and one prompt. It adds three things the research pointed toward but 4.0 never reached: a dining tracker built on IU dining hall menus, RecSports rewards for showing up to intramurals and group exercise, and a progressive overload coach that tells you what to do on each set. Every button works. The menus, schedules, and rewards are sample data, not live IU information.</p>
+            <p>The first build came back quickly and looked finished. That was the risk. So I reviewed it the way we reviewed 4.0, in three rounds, with one question per round.</p>
+        </article>
+
+        <div class="figure-grid">
+            <figure>
+                <img class="device" src="gympal-v5-home-before.png" alt="GymPal version 5.0 home screen: five menu rows, three stat tiles including calories left, a flag football card, and a 14-consecutive-days streak." loading="lazy" />
+                <figcaption>v5.0, first build: five menu rows, calories next to points, a streak that counts through rest days.</figcaption>
+            </figure>
+            <figure>
+                <img class="device" src="gympal-v5-home.png" alt="GymPal version 5.2 home screen: one Start workout button for Leg Day at SRSC, a protein progress card, RecSports Rewards, and on plan 3 weeks in a row." loading="lazy" />
+                <figcaption>v5.2, after three rounds: one primary action, protein instead of calories, weeks on plan.</figcaption>
+            </figure>
+        </div>
+
+        <article class="prose">
+            <ol class="insights">
+                <li>
+                    <b>R1</b>
+                    <div>
+                        <strong>Who could this hurt?</strong>
+                        <p>Version 5.0 put calories right next to reward points, with no way to hide the numbers. A points system that can reward eating less is a real risk for students who have a hard relationship with food. Now the dining tracker asks on first use whether you want full numbers or just protein and meals. Goals can’t go below 1,500 calories, and points only reward eating enough, never eating less.</p>
+                    </div>
+                </li>
+                <li>
+                    <b>R2</b>
+                    <div>
+                        <strong>Is it clear?</strong>
+                        <p>The first home screen stacked five menu rows, three stat tiles, a game card, and the motivation block. That is the same repetition I had flagged in 4.0. The tab bar had also dropped Calendar and Settings for no reason tied to our usability findings. Now the home screen has one main action, today’s workout, and the tab bar keeps four of the five tabs people already knew from 4.0. Only Settings, which is already in every header, became Dining. The coach now speaks in plain words and has a “How does this work?” explainer.</p>
+                    </div>
+                </li>
+                <li>
+                    <b>R3</b>
+                    <div>
+                        <strong>Is the logic honest?</strong>
+                        <p>Stars on past days suggested records the data couldn’t prove. The coach only ever moved up, and the daily streak rewarded never resting. Now a PR label appears only when that lift’s estimated one-rep max beats every earlier session. The coach drops the weight after an off day and walks first-timers through finding a starting weight. The streak became “weeks on plan,” where rest days count.</p>
+                    </div>
+                </li>
+            </ol>
+        </article>
+
+        <div class="figure-grid">
+            <figure>
+                <img class="device" src="gympal-v5-coach.png" alt="Hip Thrusts log screen with a Today’s plan card: add 10 lb to sets 1 to 3 because you hit 12 reps last time, and keep 210 lb on set 4 and try for 10 reps." loading="lazy" />
+                <figcaption>The coach: the 4.0 set table I owned, now telling you what to do on each set and why.</figcaption>
+            </figure>
+            <figure>
+                <img class="device" src="gympal-v5-food-choice.png" alt="Dining tracker with a sheet asking how you want to track food: protein and meals with calorie numbers hidden, or full numbers." loading="lazy" />
+                <figcaption>First use of the dining tracker: you choose whether to see calorie numbers.</figcaption>
+            </figure>
+        </div>
+
+        <article class="prose">
+            <p>The lesson carried over from 4.0. A prototype that looks done is not the same as one that has been tested. Building with AI made the first version fast. The value I added was the review: asking who it could hurt, whether it was clear, and whether the numbers were honest. The prototype keeps all three versions, so you can compare v5.0, v5.1, and v5.2 yourself.</p>
             <div class="btn-row">
+                <a class="btn btn-primary" href="https://claude.ai/artifact/3wRiunAFv8XnB7YvZKTBYX" target="_blank" rel="noopener noreferrer">Try the version 5 prototype ↗</a>
                 <a class="btn btn-primary" href="https://zion.luddy.indiana.edu/info-i300-sp24/tt1130-5" target="_blank" rel="noopener noreferrer">Course booth</a>
-                <a class="btn btn-primary" href="https://www.figma.com/proto/ipfvW57RnEGC7KtGQFwhWh/IU-GymPal?node-id=393-6183&amp;t=PpsfL48EiSCTln3D-1" target="_blank" rel="noopener noreferrer">View mobile prototype</a>
+                <a class="btn btn-primary" href="https://www.figma.com/proto/ipfvW57RnEGC7KtGQFwhWh/IU-GymPal?node-id=393-6183&amp;t=PpsfL48EiSCTln3D-1" target="_blank" rel="noopener noreferrer">View 4.0 in Figma</a>
                 <a class="btn btn-ghost" href="projects.html">Back to work</a>
             </div>
         </article>
